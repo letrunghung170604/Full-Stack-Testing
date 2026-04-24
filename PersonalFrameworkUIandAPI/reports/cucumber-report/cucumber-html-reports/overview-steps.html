@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.tablesorter.min.js"></script>
+<script src="js/Chart.min.js"></script>
+<script src="js/moment.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css"/>
+<link rel="stylesheet" href="css/cucumber.css" type="text/css"/>
+<link rel="stylesheet" href="css/font-awesome.min.css"/>
+<link rel="shortcut icon" href="images/favicon.png"/>
+
+<script>
+$(document).ready(function() {
+    // this will tell tablesorter to try looking for the data-value attribute
+    // if present, it'll sort by that instead
+    // otherwise, it'll sort by the text content of the table cell
+    $("#tablesorter").tablesorter({
+        textAttribute: 'data-value',
+        // ignores the first row of the header, the 'scenario', 'steps', since
+        // sorting those doesn't make sense
+        selectorHeaders: '> thead tr:not(.dont-sort) th',
+        // use a stable sort
+        sortStable: true
+    });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<title>Cucumber Reports (no 1) - Steps Overview</title>
+
+</head>
+<body>
+
+<nav class="navbar navbar-default navbar-fixed-top" id="navigation">
+  <div class="container-fluid">
+    <div class="collapse navbar-collapse">
+      <p class="navbar-text navbar-left">Cucumber Report</p>
+      <ul class="nav navbar-nav navbar-right">
+        <li role="presentation" ><a href="overview-features.html">Features</a></li>
+        <li role="presentation" ><a href="overview-tags.html">Tags</a></li>
+        <li role="presentation"     class="active" ><a href="overview-steps.html">Steps</a></li>
+        <li role="presentation" ><a href="overview-failures.html">Failures</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container-fluid">
+  <div class="col-md-5 col-md-offset-1">
+
+<table class="table table-bordered" id="build-info">
+  <thead>
+    <tr>
+      <th>Project</th>
+        <th>Number</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="info">
+      <td>PersonalFrameworkUIandAPI</td>
+        <td>1</td>
+      <td>24 Apr 2026, 10:10</td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+  <div class="col-md-3 col-md-offset-2">
+  </div>
+</div>
+
+
+<div id="report-lead" class="container-fluid">
+  <div class="col-md-10 col-md-offset-1">
+    <h2>Steps Statistics</h2>
+      <p>The following graph shows step statistics for this build. Below list is based on results.
+ step does not provide information about result then is not listed below.
+ Additionally @Before and @After are not counted because they are part of the scenarios, not steps.</p>
+  </div>
+</div>
+
+<div class="container-fluid" id="report">
+  <div class="row">
+    <div class="col-md-10 col-md-offset-1">
+      <table id="tablesorter" class="stats-table table-hover">
+
+        <thead>
+          <tr class="header">
+            <th>Implementation</th>
+            <th>Occurrences</th>
+            <th>Average duration</th>
+            <th>Max duration</th>
+            <th>Total durations</th>
+            <th>Ratio</th>
+          </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+              <td class="location">DoPrepare.Hooks.CucumberHook.afterScenario(io.cucumber.java.Scenario)</td>
+              <td>37</td>
+              <td class="duration" data-value="3378679921">3.378</td>
+              <td class="duration" data-value="3378679921">9.818</td>
+              <td class="duration" data-value="125011157100">2:5.011</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoPrepare.Hooks.CucumberHook.beforeScenario(io.cucumber.java.Scenario)</td>
+              <td>37</td>
+              <td class="duration" data-value="11058547818">11.058</td>
+              <td class="duration" data-value="11058547818">20.368</td>
+              <td class="duration" data-value="409166269300">6:49.166</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoPrepare.Hooks.CucumberHook.startVideoRecording(io.cucumber.java.Scenario)</td>
+              <td>37</td>
+              <td class="duration" data-value="76099540">0.076</td>
+              <td class="duration" data-value="76099540">0.440</td>
+              <td class="duration" data-value="2815683000">2.815</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoPrepare.Hooks.CucumberHook.stopVideoRecording(io.cucumber.java.Scenario)</td>
+              <td>37</td>
+              <td class="duration" data-value="64905229">0.064</td>
+              <td class="duration" data-value="64905229">0.156</td>
+              <td class="duration" data-value="2401493500">2.401</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithANonExistingEmail()</td>
+              <td>1</td>
+              <td class="duration" data-value="1037478800">1.037</td>
+              <td class="duration" data-value="1037478800">1.037</td>
+              <td class="duration" data-value="1037478800">1.037</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithAnEmptyEmail()</td>
+              <td>1</td>
+              <td class="duration" data-value="992869600">0.992</td>
+              <td class="duration" data-value="992869600">0.992</td>
+              <td class="duration" data-value="992869600">0.992</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithAnEmptyEmailAndPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="1011946800">1.011</td>
+              <td class="duration" data-value="1011946800">1.011</td>
+              <td class="duration" data-value="1011946800">1.011</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithAnEmptyPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="1018621800">1.018</td>
+              <td class="duration" data-value="1018621800">1.018</td>
+              <td class="duration" data-value="1018621800">1.018</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithAnExistingEmailAndAnIncorrectPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="1130049000">1.130</td>
+              <td class="duration" data-value="1130049000">1.130</td>
+              <td class="duration" data-value="1130049000">1.130</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithValidRegisteredCredentials()</td>
+              <td>1</td>
+              <td class="duration" data-value="5834168600">5.834</td>
+              <td class="duration" data-value="5834168600">5.834</td>
+              <td class="duration" data-value="5834168600">5.834</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithoutAPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="972368600">0.972</td>
+              <td class="duration" data-value="972368600">0.972</td>
+              <td class="duration" data-value="972368600">0.972</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithoutAnEmail()</td>
+              <td>1</td>
+              <td class="duration" data-value="1142877700">1.142</td>
+              <td class="duration" data-value="1142877700">1.142</td>
+              <td class="duration" data-value="1142877700">1.142</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.aLoginRequestIsSubmittedWithoutAnEmailAndPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="557952300">0.557</td>
+              <td class="duration" data-value="557952300">0.557</td>
+              <td class="duration" data-value="557952300">0.557</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.theLoginAPIEndpointHasBeenConfigured()</td>
+              <td>9</td>
+              <td class="duration" data-value="252590955">0.252</td>
+              <td class="duration" data-value="252590955">2.259</td>
+              <td class="duration" data-value="2273318600">2.273</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.theLoginResponseCodeIs(int)</td>
+              <td>9</td>
+              <td class="duration" data-value="262994511">0.262</td>
+              <td class="duration" data-value="262994511">2.047</td>
+              <td class="duration" data-value="2366950600">2.366</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.LoginAPI.theLoginResponseMessageIs(java.lang.String)</td>
+              <td>9</td>
+              <td class="duration" data-value="41336744">0.041</td>
+              <td class="duration" data-value="41336744">0.055</td>
+              <td class="duration" data-value="372030700">0.372</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.aProductRequestIsSubmittedWithAValidGETMethod()</td>
+              <td>4</td>
+              <td class="duration" data-value="831284900">0.831</td>
+              <td class="duration" data-value="831284900">1.282</td>
+              <td class="duration" data-value="3325139600">3.325</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.aProductRequestIsSubmittedWithAnUnsupportedPOSTMethod()</td>
+              <td>1</td>
+              <td class="duration" data-value="995445900">0.995</td>
+              <td class="duration" data-value="995445900">0.995</td>
+              <td class="duration" data-value="995445900">0.995</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.eachProductCategoryInTheProductAPIResponseContainsTheExpectedNestedStructure()</td>
+              <td>1</td>
+              <td class="duration" data-value="80612100">0.080</td>
+              <td class="duration" data-value="80612100">0.080</td>
+              <td class="duration" data-value="80612100">0.080</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.eachProductInTheProductAPIResponseContainsAllRequiredFields()</td>
+              <td>1</td>
+              <td class="duration" data-value="84162400">0.084</td>
+              <td class="duration" data-value="84162400">0.084</td>
+              <td class="duration" data-value="84162400">0.084</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.eachProductInTheProductAPIResponseContainsUsableBaselineFieldValues()</td>
+              <td>1</td>
+              <td class="duration" data-value="81760200">0.081</td>
+              <td class="duration" data-value="81760200">0.081</td>
+              <td class="duration" data-value="81760200">0.081</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.theProductAPIEndpointHasBeenConfigured()</td>
+              <td>5</td>
+              <td class="duration" data-value="903360">0.000</td>
+              <td class="duration" data-value="903360">0.002</td>
+              <td class="duration" data-value="4516800">0.004</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.theProductAPIResponseContainsABusinessErrorMessageForTheUnsupportedRequest()</td>
+              <td>1</td>
+              <td class="duration" data-value="67027100">0.067</td>
+              <td class="duration" data-value="67027100">0.067</td>
+              <td class="duration" data-value="67027100">0.067</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.API.ProductAPI.theProductAPIResponseContainsAProductCatalog()</td>
+              <td>1</td>
+              <td class="duration" data-value="1132879900">1.132</td>
+              <td class="duration" data-value="1132879900">1.132</td>
+              <td class="duration" data-value="1132879900">1.132</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.captureScenario(io.cucumber.java.Scenario)</td>
+              <td>23</td>
+              <td class="duration" data-value="1937652">0.001</td>
+              <td class="duration" data-value="1937652">0.020</td>
+              <td class="duration" data-value="44566000">0.044</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.noLoginErrorMessageIsDisplayed()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theAuthenticatedHeaderStateIsNotDisplayed()</td>
+              <td>10</td>
+              <td class="duration" data-value="1740890">0.001</td>
+              <td class="duration" data-value="1740890">0.014</td>
+              <td class="duration" data-value="17408900">0.017</td>
+              <td class="failed">70.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theEmailAddressFieldIsDisplayed()</td>
+              <td>3</td>
+              <td class="duration" data-value="700200">0.000</td>
+              <td class="duration" data-value="700200">0.002</td>
+              <td class="duration" data-value="2100600">0.002</td>
+              <td class="failed">66.67%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theEmailAddressFieldIsDisplayedAndEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="1013600">0.001</td>
+              <td class="duration" data-value="1013600">0.001</td>
+              <td class="duration" data-value="1013600">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theEmailAddressFieldShowsTheBrowserValidationMessage(java.lang.String)</td>
+              <td>4</td>
+              <td class="duration" data-value="1516350">0.001</td>
+              <td class="duration" data-value="1516350">0.004</td>
+              <td class="duration" data-value="6065400">0.006</td>
+              <td class="failed">50.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theHeaderDisplays(java.lang.String)</td>
+              <td>4</td>
+              <td class="duration" data-value="1389100">0.001</td>
+              <td class="duration" data-value="1389100">0.004</td>
+              <td class="duration" data-value="5556400">0.005</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginButtonIsDisplayed()</td>
+              <td>4</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">75.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginErrorMessageIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginFormIsSubmittedWithARegisteredEmailAddressAndAnIncorrectPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="38486693600">38.486</td>
+              <td class="duration" data-value="38486693600">38.486</td>
+              <td class="duration" data-value="38486693600">38.486</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginFormIsSubmittedWithAValidEmailAndWithoutAPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="40272889800">40.272</td>
+              <td class="duration" data-value="40272889800">40.272</td>
+              <td class="duration" data-value="40272889800">40.272</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginFormIsSubmittedWithAnEmailAddressEndingWith(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="2298865200">2.298</td>
+              <td class="duration" data-value="2298865200">2.298</td>
+              <td class="duration" data-value="2298865200">2.298</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginFormIsSubmittedWithAnEmailAddressThatDoesNotContain(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="2565358100">2.565</td>
+              <td class="duration" data-value="2565358100">2.565</td>
+              <td class="duration" data-value="2565358100">2.565</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginFormIsSubmittedWithoutAnEmailAndPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="37087335200">37.087</td>
+              <td class="duration" data-value="37087335200">37.087</td>
+              <td class="duration" data-value="37087335200">37.087</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginFormIsSubmittedWithoutAnEmailAndWithAnyPassword()</td>
+              <td>1</td>
+              <td class="duration" data-value="35801820300">35.801</td>
+              <td class="duration" data-value="35801820300">35.801</td>
+              <td class="duration" data-value="35801820300">35.801</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginPageDisplaysTheSectionTitle(java.lang.String)</td>
+              <td>4</td>
+              <td class="duration" data-value="212409875">0.212</td>
+              <td class="duration" data-value="212409875">0.484</td>
+              <td class="duration" data-value="849639500">0.849</td>
+              <td class="failed">75.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theLoginPageHasBeenOpened()</td>
+              <td>8</td>
+              <td class="duration" data-value="1420056512">1.420</td>
+              <td class="duration" data-value="1420056512">1.878</td>
+              <td class="duration" data-value="11360452100">11.360</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.thePasswordFieldIsDisplayed()</td>
+              <td>3</td>
+              <td class="duration" data-value="332733">0.000</td>
+              <td class="duration" data-value="332733">0.000</td>
+              <td class="duration" data-value="998200">0.000</td>
+              <td class="failed">66.67%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.thePasswordFieldIsDisplayedAndEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="992600">0.000</td>
+              <td class="duration" data-value="992600">0.000</td>
+              <td class="duration" data-value="992600">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.thePasswordFieldShowsTheBrowserValidationMessage(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theUserIsRedirectedToTheHomePage()</td>
+              <td>1</td>
+              <td class="duration" data-value="2611500">0.002</td>
+              <td class="duration" data-value="2611500">0.002</td>
+              <td class="duration" data-value="2611500">0.002</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theUserIsRedirectedToTheLoginPage()</td>
+              <td>3</td>
+              <td class="duration" data-value="1333666">0.001</td>
+              <td class="duration" data-value="1333666">0.004</td>
+              <td class="duration" data-value="4001000">0.004</td>
+              <td class="failed">66.67%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.theUserRemainsOnTheLoginPage()</td>
+              <td>6</td>
+              <td class="duration" data-value="5129000">0.005</td>
+              <td class="duration" data-value="5129000">0.022</td>
+              <td class="duration" data-value="30774000">0.030</td>
+              <td class="failed">66.67%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LoginUI.validRegisteredCredentialsAreSubmittedOnTheLoginPage()</td>
+              <td>5</td>
+              <td class="duration" data-value="3849537240">3.849</td>
+              <td class="duration" data-value="3849537240">7.462</td>
+              <td class="duration" data-value="19247686200">19.247</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LogoutUI.captureScenario(io.cucumber.java.Scenario)</td>
+              <td>23</td>
+              <td class="duration" data-value="437378">0.000</td>
+              <td class="duration" data-value="437378">0.002</td>
+              <td class="duration" data-value="10059700">0.010</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LogoutUI.logoutIsClickedFromTheHeader()</td>
+              <td>4</td>
+              <td class="duration" data-value="9611904750">9.611</td>
+              <td class="duration" data-value="9611904750">38.412</td>
+              <td class="duration" data-value="38447619000">38.447</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LogoutUI.theBrowserBackButtonIsClicked()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LogoutUI.theLogoutButtonIsEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LogoutUI.thePageIsRefreshed()</td>
+              <td>1</td>
+              <td class="duration" data-value="47530383300">47.530</td>
+              <td class="duration" data-value="47530383300">47.530</td>
+              <td class="duration" data-value="47530383300">47.530</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LogoutUI.theUserNavigatesDirectlyToTheCheckoutPageUrl()</td>
+              <td>1</td>
+              <td class="duration" data-value="30442399300">30.442</td>
+              <td class="duration" data-value="30442399300">30.442</td>
+              <td class="duration" data-value="30442399300">30.442</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.LogoutUI.theUserNavigatesToTheProductsPage()</td>
+              <td>1</td>
+              <td class="duration" data-value="43838231100">43.838</td>
+              <td class="duration" data-value="43838231100">43.838</td>
+              <td class="duration" data-value="43838231100">43.838</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.onlyOneRequiredPaymentFieldIsFilledAndTheOthersRemainEmpty()</td>
+              <td>1</td>
+              <td class="duration" data-value="19520512600">19.520</td>
+              <td class="duration" data-value="19520512600">19.520</td>
+              <td class="duration" data-value="19520512600">19.520</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.submissionDoesNotProceedToTheOrderConfirmationPage()</td>
+              <td>4</td>
+              <td class="duration" data-value="748375">0.000</td>
+              <td class="duration" data-value="748375">0.001</td>
+              <td class="duration" data-value="2993500">0.002</td>
+              <td class="failed">75.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theButtonIsDisplayedAndEnabled(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theCardNumberFieldIsDisplayedAndEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theCardNumberFieldIsValidatedWithEmptyValidAlphabeticSpecialCharacterAndSpacedInputs()</td>
+              <td>1</td>
+              <td class="duration" data-value="40309706500">40.309</td>
+              <td class="duration" data-value="40309706500">40.309</td>
+              <td class="duration" data-value="40309706500">40.309</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theCvcFieldIsDisplayedAndEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="1514300">0.001</td>
+              <td class="duration" data-value="1514300">0.001</td>
+              <td class="duration" data-value="1514300">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theCvcFieldIsValidatedWithEmptyValidShortLongAlphabeticSpacedAndSpecialCharacterInputs()</td>
+              <td>1</td>
+              <td class="duration" data-value="40347533400">40.347</td>
+              <td class="duration" data-value="40347533400">40.347</td>
+              <td class="duration" data-value="40347533400">40.347</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theExpirationDateFieldsAreValidatedWithEmptyValidInvalidFormatInvalidValueIncompleteAndPastDateInputs()</td>
+              <td>1</td>
+              <td class="duration" data-value="42027980600">42.027</td>
+              <td class="duration" data-value="42027980600">42.027</td>
+              <td class="duration" data-value="42027980600">42.027</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theExpiryMonthFieldIsDisplayedAndEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theExpiryYearFieldIsDisplayedAndEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="1010700">0.001</td>
+              <td class="duration" data-value="1010700">0.001</td>
+              <td class="duration" data-value="1010700">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theNameOnCardFieldIsDisplayedAndEnabled()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theNameOnCardFieldIsValidatedWithEmptyValidNumericAndSpecialCharacterInputs()</td>
+              <td>1</td>
+              <td class="duration" data-value="41102629900">41.102</td>
+              <td class="duration" data-value="41102629900">41.102</td>
+              <td class="duration" data-value="41102629900">41.102</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePageTitleIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="1013300">0.001</td>
+              <td class="duration" data-value="1013300">0.001</td>
+              <td class="duration" data-value="1013300">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePageUrlContains(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="1083200">0.001</td>
+              <td class="duration" data-value="1083200">0.001</td>
+              <td class="duration" data-value="1083200">0.001</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePaymentFormEnforcesCardNumberValidationCorrectly()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePaymentFormEnforcesCvcValidationCorrectly()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePaymentFormEnforcesExpirationDateValidationCorrectly()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePaymentFormEnforcesNameOnCardValidationCorrectly()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePaymentFormIsSubmittedWithAllRequiredFieldsEmpty()</td>
+              <td>1</td>
+              <td class="duration" data-value="21713222100">21.713</td>
+              <td class="duration" data-value="21713222100">21.713</td>
+              <td class="duration" data-value="21713222100">21.713</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePaymentPageIsNotUsable()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.thePaymentPageTitleIs(java.lang.String)</td>
+              <td>1</td>
+              <td class="duration" data-value="15480138500">15.480</td>
+              <td class="duration" data-value="15480138500">15.480</td>
+              <td class="duration" data-value="15480138500">15.480</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theUserHasCompletedTheCheckoutPrerequisitesAndOpenedThePaymentPage()</td>
+              <td>10</td>
+              <td class="duration" data-value="1834090">0.001</td>
+              <td class="duration" data-value="1834090">0.006</td>
+              <td class="duration" data-value="18340900">0.018</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theUserHasNotCompletedTheCheckoutPrerequisitesInTheCurrentSession()</td>
+              <td>1</td>
+              <td class="duration" data-value="897200">0.000</td>
+              <td class="duration" data-value="897200">0.000</td>
+              <td class="duration" data-value="897200">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theUserIsRedirectedToAnEarlierStepOrShownAnInvalidStateConsistentWithWebsiteBehavior()</td>
+              <td>1</td>
+              <td class="duration" data-value="5442500">0.005</td>
+              <td class="duration" data-value="5442500">0.005</td>
+              <td class="duration" data-value="5442500">0.005</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theUserIsRedirectedToTheOrderConfirmationPage()</td>
+              <td>1</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="duration" data-value="0">0.000</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theUserNavigatesDirectlyToThePaymentPageUrl()</td>
+              <td>1</td>
+              <td class="duration" data-value="1894379900">1.894</td>
+              <td class="duration" data-value="1894379900">1.894</td>
+              <td class="duration" data-value="1894379900">1.894</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.theUserRemainsOnThePaymentPage()</td>
+              <td>4</td>
+              <td class="duration" data-value="5980825">0.005</td>
+              <td class="duration" data-value="5980825">0.014</td>
+              <td class="duration" data-value="23923300">0.023</td>
+              <td class="failed">75.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.validPaymentDetailsAreEnteredExceptOneRequiredField()</td>
+              <td>1</td>
+              <td class="duration" data-value="17539438700">17.539</td>
+              <td class="duration" data-value="17539438700">17.539</td>
+              <td class="duration" data-value="17539438700">17.539</td>
+              <td class="passed">100.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.validPaymentDetailsAreEnteredExceptTwoRequiredFields()</td>
+              <td>1</td>
+              <td class="duration" data-value="10623633200">10.623</td>
+              <td class="duration" data-value="10623633200">10.623</td>
+              <td class="duration" data-value="10623633200">10.623</td>
+              <td class="failed">0.00%</td>
+            </tr>
+            <tr>
+              <td class="location">DoProject.Cucumber.StepDefinitions.UI.PaymentUI.validPaymentDetailsAreSubmitted()</td>
+              <td>1</td>
+              <td class="duration" data-value="17614122700">17.614</td>
+              <td class="duration" data-value="17614122700">17.614</td>
+              <td class="duration" data-value="17614122700">17.614</td>
+              <td class="passed">100.00%</td>
+            </tr>
+        </tbody>
+
+        <tfoot class="total">
+          <tr>
+            <td>85</td>
+            <td>365</td>
+            <td class="duration">3.234</td>
+            <td class="duration">6:49.166</td>
+            <td class="duration">19:40.461</td>
+            <td>Totals</td>
+          </tr>
+        </tfoot>
+
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-default" id="footer">
+  <div class="container-fluid">
+    <p class="navbar-text navbar-right">
+        <small>generate Cucumber HTML reports via:&nbsp;</small>
+        <a class="navbar-link" href="https://github.com/jenkinsci/cucumber-reports-plugin">Jenkins Plugin</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/cucumber-reporting">Standalone</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/cucumber-sandwich">Sandwich</a> |
+        <a class="navbar-link" href="https://github.com/damianszczepanik/maven-cucumber-reporting">Maven</a>
+        &nbsp;&nbsp;
+    </p>
+  </div>
+</nav>
+
+</body>
+</html>

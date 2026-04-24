@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://automationexercise.com/schema/product-api-004-baseline-data-usability.schema.json",
+  "title": "TC_Product_API_004_ProductFieldDataIsPopulatedInUsableBaselineFormat",
+  "type": "object",
+  "required": ["responseCode", "products"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "const": 200
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "price", "brand"],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price": {
+            "type": "string",
+            "minLength": 1
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

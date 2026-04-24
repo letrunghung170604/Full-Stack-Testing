@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://automationexercise.com/schema/product-api-001-catalog-success.schema.json",
+  "title": "TC_Product_API_001_RetrieveFullProductCatalogSuccessfully",
+  "type": "object",
+  "required": ["responseCode", "products"],
+  "properties": {
+    "responseCode": {
+      "type": "integer",
+      "const": 200
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1
+    }
+  }
+}
